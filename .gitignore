@@ -1,0 +1,13 @@
+# Build output
+tradelab/build/
+*.class
+
+# Live runner state folders (written at runtime, per machine)
+tradelab/live-demo/
+tradelab/live-paper/
+tradelab/live-real/
+
+# Local credentials
+tradelab/deploy/live.env
+*.env
+!*.env.example

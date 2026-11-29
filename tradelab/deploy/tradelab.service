@@ -1,0 +1,19 @@
+# systemd unit for a Linux server. Adjust the two paths and the user, then:
+#   sudo cp deploy/tradelab.service /etc/systemd/system/ && sudo systemctl daemon-reload
+#   sudo systemctl enable --now tradelab      (start now and on every boot)
+#   journalctl -u tradelab -f                 (follow the log)
+[Unit]
+Description=TradeLab live runner
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+User=tradelab
+WorkingDirectory=/home/tradelab/tradelab
+EnvironmentFile=/home/tradelab/tradelab/deploy/live.env
+ExecStart=/bin/sh -c 'exec java -jar tradelab.jar live $TRADELAB_ARGS'
+Restart=always
+RestartSec=15
+
+[Install]
+WantedBy=multi-user.target
